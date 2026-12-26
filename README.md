@@ -53,14 +53,11 @@ The goal is to understand distributed transaction coordination, participant fail
 ## 🏗️ System Architecture
 
 <p align="center">
-  <img src="docs/images/2pc-workflow.png"
+  <img src="docs/images/2pc-workflow.jpeg"
        alt="Two-Phase Commit Architecture"
        width="850">
 </p>
 
-<p align="center">
-  <img src="docs/images/2pc-workflow.png" alt="Two-Phase Commit protocol workflow showing Coordinator, Participant 1, and Participant 2 across Prepare and Commit phases" width="850">
-</p>
 
 *The diagram illustrates the successful COMMIT flow. If a participant votes NO or preparation fails, the Coordinator selects ABORT and sends ROLLBACK instead.*
 

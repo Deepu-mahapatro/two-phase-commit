@@ -53,6 +53,12 @@ The goal is to understand distributed transaction coordination, participant fail
 ## 🏗️ System Architecture
 
 <p align="center">
+  <img src="docs/images/2pc-workflow.png"
+       alt="Two-Phase Commit Architecture"
+       width="850">
+</p>
+
+<p align="center">
   <img src="docs/images/2pc-workflow.png" alt="Two-Phase Commit protocol workflow showing Coordinator, Participant 1, and Participant 2 across Prepare and Commit phases" width="850">
 </p>
 

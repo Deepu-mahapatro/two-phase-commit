@@ -1,0 +1,79 @@
+services:
+
+  coordinator:
+    build: .
+    container_name: tpc_coordinator
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - coordinator_data:/app/coordinator_data
+    depends_on:
+      participant_a:
+        condition: service_started
+      participant_b:
+        condition: service_started
+
+  participant_a:
+    build: .
+    container_name: tpc_participant_a
+    command: uvicorn participant_a.main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    depends_on:
+      participant_a_db:
+        condition: service_healthy
+
+  participant_b:
+    build: .
+    container_name: tpc_participant_b
+    command: uvicorn participant_b.main:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    depends_on:
+      participant_b_db:
+        condition: service_healthy
+
+  participant_a_db:
+    image: postgres:16
+    container_name: tpc_database_a
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: participant_a
+    ports:
+      - "5433:5432"
+    volumes:
+      - participant_a_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d participant_a"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  participant_b_db:
+    image: postgres:16
+    container_name: tpc_database_b
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: participant_b
+    ports:
+      - "5434:5432"
+    volumes:
+      - participant_b_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d participant_b"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  participant_a_data:
+  participant_b_data:
+  coordinator_data:
